@@ -1,0 +1,25 @@
+- Khi bấm vào Đăng kí khách hàng giao diện sẽ hiển thị nội dung sau:
+
+Đăng kí khách hàng
+Họ và tên
+Số điện thoại
+Email
+Ngày sinh
+Giới tính
+Tên đăng nhập
+Mật khẩu
+Xác nhận mật khẩu
+Đăng ký
+
+Trong đó, ở Đăng ký khách hàng sẽ để ở dưới dạng tiêu đề, các mục như Họ và tên, Số điện thoại, Địa chỉ, Tên đăng nhập, Email sẽ để ở dưới dạng text. Ngày sinh sẽ để dưới dạng Date Of birth, chọn ngày sinh. Giới tính sẽ để 2 lựa chọn: Nam và Nữ. Mật khẩu và Xác nhận mật khẩu phải để dưới dạng textPassword (như cách bạn làm với Đăng nhập). Đăng ký là nút Button, sau đó chuyển về trang đăng nhập.
+Sau khi nhấn nút Đăng ký và đăng ký thành công, sẽ được lưu vào Firebase (Google) của dự án (bạn phải hướng dẫn cụ thể cách để làm điều này, lưu được thông tin vào Firebase của Google).
+Kiểm tra các trường hợp ngoại lệ (làm như cách bạn đã làm với giao diện đăng nhập).
+
+Sẽ báo lỗi nếu xảy ra các trường hợp sau:
+- Họ và tên không hợp lệ, không đúng định dạng
+-	Số điện thoại không đúng định dạng (chứa ký tự hoặc chữ cái,….)
+-  Email không đúng định dạng như của email
+-	Mật khẩu dễ đoán (ví dụ 12345678) hay là gì đó
+-	Mật khẩu không đủ 8 ký tự
+-	Mục xác nhận mật khẩu nhập không khớp với Mật khẩu
+-	Tên đăng nhập trùng khớp với cơ sở dữ liệu của Firebase, yêu cầu nhập lại.

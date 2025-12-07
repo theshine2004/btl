@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <!-- Avatar -->
+        <ImageView
+            android:id="@+id/imgAvatar"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="32dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/user_1" />
+
+        <!-- Họ tên -->
+        <TextView
+            android:id="@+id/tvFullName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Họ và tên"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Danh sách các nút -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:orientation="vertical">
+
+            <!-- Thông tin khách hàng -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCustomerInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/gray_bg"
+                style="@android:style/Widget.Button"
+                android:text="Thông tin khách hàng"
+                android:textColor="@color/black"
+                android:textSize="18sp" />
+
+            <!-- Đổi tên đăng nhập -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnChangeUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/gray_bg"
+                style="@android:style/Widget.Button"
+                android:text="Đổi tên đăng nhập"
+                android:textColor="@color/black"
+                android:textSize="18sp" />
+
+            <!-- Đổi mật khẩu -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnChangePassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/gray_bg"
+                style="@android:style/Widget.Button"
+                android:text="Đổi mật khẩu"
+                android:textColor="@color/black"
+                android:textSize="18sp" />
+
+            <!-- Xem phòng đã đặt -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnViewBookings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/gray_bg"
+                style="@android:style/Widget.Button"
+                android:text="Xem phòng đã đặt"
+                android:textColor="@color/black"
+                android:textSize="18sp" />
+
+            <!-- Xóa tài khoản -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnDeleteAccount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/red_bg"
+                style="@android:style/Widget.Button"
+                android:text="Xóa tài khoản"
+                android:textColor="@color/white"
+                android:textSize="18sp" />
+
+            <!-- Đăng xuất -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/blue_bg"
+                style="@android:style/Widget.Button"
+                android:text="Đăng xuất"
+                android:textColor="@color/white"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

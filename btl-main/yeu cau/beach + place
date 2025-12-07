@@ -1,0 +1,30 @@
+- class place
+id
+id beach (FK)
+images - 5 cái ảnh - id image
+loại place (villa, hotel, apartment, guesthouse, camp)
+tên place
+địa chỉ
+đánh giá
+mô tả
+số lượng giường
+tổng số phòng
+số lượng phòng còn lại
+wifi (1 or 0)
+guide (yes or no)
+
+
+- class beach
+id
+name 
+địa chỉ (beach - city)
+
+mối quan hệ: 1 admin - n khách hàng
+1 beach - n place
+
+1 place chỉ 1 loại villa, hotel, apartment, guesthouse, camp
+
+1 bài toán cần giải quyết thêm: navigator den beach/place (gg map)
+
+
+

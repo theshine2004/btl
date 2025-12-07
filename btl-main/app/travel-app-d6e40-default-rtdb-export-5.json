@@ -1,0 +1,326 @@
+{
+  "admins": {
+    "admin_admin123": {
+      "createdAt": "2025-11-24",
+      "email": "admin123@example.com",
+      "fullName": "Trần Quang Admin",
+      "id": "admin_admin123",
+      "password": "admin123",
+      "phone": "+84900112233",
+      "role": "superadmin",
+      "username": "admin123"
+    }
+  },
+  "beaches": {
+    "b1": {
+      "addressBeach": "Nusa Penida, Bali",
+      "addressCity": "Bali",
+      "id": "b1",
+      "name": "Bali Beach"
+    },
+    "b2": {
+      "addressBeach": "Hawaie",
+      "addressCity": "Hawaie",
+      "id": "b2",
+      "name": "Band Island Beach"
+    }
+  },
+  "categories": [
+    {
+      "id": 0,
+      "imagePath": "https://res.cloudinary.com/dvr0bq0r4/image/upload/v1762190783/cat1_zytj4u.png",
+      "name": "Biệt thự"
+    },
+    {
+      "id": 1,
+      "imagePath": "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083258/project215/yz3yk2mlslv7maib0ybn.png",
+      "name": "Khách sạn"
+    },
+    {
+      "id": 2,
+      "imagePath": "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083249/project215/hf33jodmaanjblj0rg9s.png",
+      "name": "Căn hộ"
+    },
+    {
+      "id": 3,
+      "imagePath": "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083373/project215/epwqylgwskunc8hhkgqb.png",
+      "name": "Bãi biển"
+    },
+    {
+      "id": 4,
+      "imagePath": "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083260/project215/nyai8kfkwv0szjghmg05.png",
+      "name": "Nhà khách"
+    },
+    {
+      "id": 5,
+      "imagePath": "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083373/project215/j8ptw8s3hmnbfxkxu5ic.png",
+      "name": "Lều trại"
+    },
+    {
+      "id": 6,
+      "imagePath": "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083260/project215/wr83ondcasfnwzwt84gf.png",
+      "name": "Mã giảm giá"
+    },
+    {
+      "id": 7,
+      "imagePath": "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083268/project215/czbjnclggetupthc3hij.png",
+      "name": "Thêm"
+    }
+  ],
+  "customers": {
+    "uid_sample123": {
+      "avatarPath": "local/path/avatar_uid_sample123.png",
+      "balance": 5000000,
+      "dob": "1990-01-01",
+      "favorites": {
+        "pl1": true,
+        "pl3": true
+      },
+      "fullName": "Nguyen Van A",
+      "gender": "Nam",
+      "linkedAccounts": [
+        "google"
+      ],
+      "password": "samplepassword",
+      "phone": "+84123456789",
+      "uid": "uid_sample123",
+      "username": "sampleuser"
+    },
+    "uid_sonpham123": {
+      "avatarPath": "local/path/avatar_uid_sonpham123.png",
+      "balance": 1000000,
+      "dob": "1992-05-12",
+      "favorites": {
+        "4": 1764000606032,
+        "pl2": true
+      },
+      "fullName": "Phạm Minh Sơn",
+      "gender": "Nam",
+      "password": "sonpham123",
+      "phone": "+84987654321",
+      "uid": "uid_sonpham123",
+      "username": "sonpham123"
+    }
+  },
+  "discounts": {
+    "discount_001": {
+      "code": "SUMMER2025",
+      "expiryDate": "2025-07-31",
+      "id": "discount_001",
+      "idCustomer": "uid_sample123",
+      "percentage": 10
+    }
+  },
+  "khachhang_place": {
+    "booking_001": {
+      "checkIn": "2025-07-01",
+      "checkOut": "2025-07-05",
+      "idBooking": "booking_001",
+      "idCustomer": "uid_sample123",
+      "idDiscount": "discount_001",
+      "idPlace": "pl1",
+      "idRoom": "p1",
+      "paymentMethod": "credit_card",
+      "roomCount": 2,
+      "totalPrice": 4000000
+    }
+  },
+  "placeImages": {
+    "pl1": [
+      "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186624/beach1_oupkuo.jpg",
+      "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186668/item_1_gh4top.jpg",
+      "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186643/item_2_ebb9vf.jpg",
+      "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186637/item_3_lol5ao.jpg",
+      "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186663/item_4_lwnpk9.jpg"
+    ],
+    "pl2": [
+      "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186637/beach2_vseiwr.jpg",
+      "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186632/item_5_kckpf7.jpg"
+    ]
+  },
+  "places": {
+    "pl1": {
+      "address": "Bali, Indonesia",
+      "availableRooms": 3,
+      "beds": 3,
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "guide": true,
+      "id": "pl1",
+      "idBeach": "b1",
+      "idImages": [
+        "img1",
+        "img2",
+        "img3",
+        "img4",
+        "img5"
+      ],
+      "images": [
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186624/beach1_oupkuo.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186668/item_1_gh4top.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186643/item_2_ebb9vf.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186637/item_3_lol5ao.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186663/item_4_lwnpk9.jpg"
+      ],
+      "name": "Nusa Penida",
+      "rating": 4.1,
+      "totalRooms": 10,
+      "type": "villa",
+      "wifi": true
+    },
+    "pl2": {
+      "address": "Hawaie, USA",
+      "availableRooms": 5,
+      "beds": 2,
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "guide": false,
+      "id": "pl2",
+      "idBeach": "b2",
+      "idImages": [
+        "img6",
+        "img7",
+        "img8",
+        "img9",
+        "img10"
+      ],
+      "images": [
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186637/beach2_vseiwr.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186632/item_5_kckpf7.jpg"
+      ],
+      "name": "Band Island Beach",
+      "rating": 4.5,
+      "totalRooms": 8,
+      "type": "hotel",
+      "wifi": true
+    },
+    "pl3": {
+      "address": "Lombok, Indonesia",
+      "availableRooms": 2,
+      "beds": 1,
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "guide": true,
+      "id": "pl3",
+      "idBeach": "b1",
+      "images": [
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186647/beach4_o0cuvq.jpg"
+      ],
+      "name": "Komodo Island",
+      "rating": 4.6,
+      "totalRooms": 5,
+      "type": "apartment",
+      "wifi": false
+    },
+    "pl4": {
+      "address": "Los Angeles, USA",
+      "availableRooms": 4,
+      "beds": 2,
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "guide": true,
+      "id": "pl4",
+      "idBeach": "b1",
+      "images": [
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083266/project215/p90k2odd9dlvgmo6kb2u.jpg"
+      ],
+      "name": "Kelingking Beach",
+      "rating": 4.9,
+      "totalRooms": 6,
+      "type": "guesthouse",
+      "wifi": true
+    }
+  },
+  "popularTours": {
+    "tour_001": {
+      "address": "Bali, Indonesia",
+      "bed": 3,
+      "dateTour": "2025-07-10",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "distance": "200Km",
+      "duration": "1D / 1N",
+      "guide": true,
+      "id": "1",
+      "pics": [
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186624/beach1_oupkuo.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186668/item_1_gh4top.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186643/item_2_ebb9vf.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186637/item_3_lol5ao.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186663/item_4_lwnpk9.jpg"
+      ],
+      "price": 600000,
+      "rating": 4.1,
+      "timeTour": "23:00",
+      "title": "Nusa Penida",
+      "tourGuideName": "Edward Cloney",
+      "wifi": true
+    },
+    "tour_002": {
+      "address": "Hawaii, USA",
+      "bed": 2,
+      "dateTour": "2025-06-17",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "distance": "30Km",
+      "duration": "3D / 2N",
+      "guide": false,
+      "id": "2",
+      "pics": [
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186637/beach2_vseiwr.jpg",
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186632/item_5_kckpf7.jpg"
+      ],
+      "price": 900000,
+      "rating": 4.5,
+      "timeTour": "20:00",
+      "title": "Band Island Beach",
+      "wifi": true
+    },
+    "tour_003": {
+      "address": "Lombok, Indonesia",
+      "bed": 1,
+      "dateTour": "2025-06-18",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "distance": "20Km",
+      "duration": "3D / 2N",
+      "guide": true,
+      "id": "3",
+      "pics": [
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1758186647/beach4_o0cuvq.jpg"
+      ],
+      "price": 800000,
+      "rating": 4.6,
+      "timeTour": "16:00",
+      "title": "Komodo Island",
+      "wifi": false
+    },
+    "tour_004": {
+      "address": "Los Angeles, USA",
+      "bed": 2,
+      "dateTour": "2025-07-20",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "distance": "90Km",
+      "duration": "2D / 1N",
+      "guide": true,
+      "id": "4",
+      "pics": [
+        "https://res.cloudinary.com/dkikc5ywq/image/upload/v1734083266/project215/p90k2odd9dlvgmo6kb2u.jpg"
+      ],
+      "price": "750",
+      "rating": 4.9,
+      "timeTour": "14:00",
+      "title": "Kelingking Beach",
+      "wifi": true
+    }
+  },
+  "rooms": {
+    "p1": {
+      "idPlace": "pl1",
+      "idRoom": "p1",
+      "price": 2000000,
+      "roomType": "vip",
+      "status": "available"
+    },
+    "p2": {
+      "idPlace": "pl2",
+      "idRoom": "p2",
+      "price": 900000,
+      "roomType": "standard",
+      "status": "available"
+    }
+  }
+}

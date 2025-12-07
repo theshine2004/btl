@@ -1,0 +1,62 @@
+Avatar
+Họ tên
+Thông tin khách hàng
+Đổi tên đăng nhập
+Đổi mật khẩu
+Xem phòng đã đặt
+Xóa tài khoản
+Đăng xuất
+-	Sau khi bấm vào Profile (hình người như trên ảnh tôi gửi) sẽ ra giao diện sau đây:
+
+Trong đó Avatar là hình avatar, họ tên là họ tên đã đăng nhập, thông tin khách hàng là nút Button, khi nhấn vào sẽ ra giao diện thông tin khách hàng một cách chi tiết. Hiển thị thông tin như Họ tên, sđt, ngày sinh, giới tính. Bạn hãy tạo nút Sửa trong giao diện thông tin khách hàng để sửa thông tin và cập nhật lên Firebase nếu có.
+Lưu ý khi sửa thông tin:
+Họ và tên không hợp lệ, không đúng định dạng
+-   Số điện thoại không đúng định dạng (chứa ký tự hoặc chữ cái,….)
+Tóm lại, sửa thông tin làm như cách trong Đăng ký khách hàng.
+ Nếu người dùng chọn đổi tên đăng nhập, sẽ hiển thị như sau:
+Đổi tên đăng nhập
+Tên đăng nhập hiện tại: <Tên đăng nhập hiện tại đã được lưu vào>
+Tên đăng nhập  mới
+Đổi tên đăng nhập
+
+Trong đó Đổi tên đăng nhập (phía trên cùng) là tiêu đề, Tên đăng nhập hiện tại là tên đăng nhập hiện tại, còn Tên đăng nhập mới sẽ nhập dưới dạng Text. Đổi tên đăng nhập (ở dưới cùng) là nút Button, sẽ báo lỗi sau khi nhấn nút nếu bỏ trống trường nhập tên đăng nhập, tên đăng nhập ko hợp lệ, tên đăng nhập trùng với cơ sở dữ liệu trên Firebase (cả admin và client) và yêu cầu nhập lại.
+Tương tự, đổi mật khẩu:
+Đổi mật khẩu
+Nhập mật khẩu cũ:
+Nhập mật khẩu mới:
+Xác nhận mật khẩu mới:
+Đổi mật khẩu
+
+Trong đó, Đổi mật khẩu (ở phía trên cùng) là tiêu đề, mục Nhập mật khẩu cũ và Nhập mật khẩu mới, Xác nhận mật khẩu mới lầ nhập theo textPassword ẩn như cách bạn đã làm với giao diện đăng nhập, đăng ký. Đổi mật khẩu (ở dưới cùng là Button.
+Nó sẽ báo lỗi sau khi nhấn nút Đổi mật khẩu (ở dưới cùng) trong các trường hợp sau:
+-	Nhập mật khẩu cũ không trùng khớp với mật khẩu đã đăng ký trước đó
+-	Mật khẩu mới và xác nhận mật khẩu mới không trùng khớp nhau
+-	Mật khẩu dễ đoán (ví dụ 12345678) gì đó
+-	Mật khẩu không đủ 8 ký tự
+Tạm thời, mục “Xem phòng đã đặt” sẽ tạm thời để text “Xem phòng đã đặt” trước đã.
+Khi chọn “Xóa tài khoản”, người dùng sẽ nhận thông báo trước khi xóa tài khoản:
+Xóa tài khoản
+<Thông báo tới người dùng trước khi có ý định xóa tài khoản>
+Có (để nền màu xám)	Không (để nền màu xanh dương như Get Started)
+
+Nếu người dùng chọn “Có”, sẽ hiển thị them một giao diện nhập tên đăng nhập và mật khẩu trước khi tiến hành Xóa và nhấn nút Xóa tài khoản.
+Xóa tài khoản
+Tên đăng nhập
+Mật khẩu
+Xóa tài khoản
+
+Trong đó, Xóa tài khoản (ở trên cùng) là tiêu đề, ở mục Tên đăng nhập sẽ để ở dưới dạng text. Mật khẩu phải để dưới dạng textPassword (như cách bạn làm với Đăng nhập). Xóa tài khoản (ở dưới cùng) là Button, để nền màu đỏ.
+Nút xóa tài khoản (ở dưới cùng) sẽ báo lỗi nếu nhập tên đăng nhập hoặc mật khẩu không đúng. Nếu người dùng xóa tài khoản, hệ thống sẽ đăng xuất và sẽ sang màn hình đăng nhập khách hàng, tài khoản trong cơ sở dữ liệu Firebase sẽ bị xóa.
+nếu bấm “Không”, hệ thống sẽ thoát hộp thoại trên.
+
+Nút “Đăng xuất”, người dùng sẽ hiển thị hộp thoại như sau:
+
+Đăng xuất
+<Thông báo tới người dùng trước khi có ý định đăng xuất>
+Có (để nền màu xanh dương như Get Started)	Không (để nền màu xám)
+
+Nếu người dùng chọn “Có”, hệ thống sẽ quay về trang Đăng nhập khách hàng. Còn nếu bấm “Không”, hệ thống sẽ thoát hộp thoại trên.
+
+
+
+

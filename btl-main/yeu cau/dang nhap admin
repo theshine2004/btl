@@ -1,0 +1,8 @@
+- Khi bấm vào Đăng nhập với tư cách Admin giao diện sẽ hiển thị nội dung sau:
+Đăng nhập với tư cách Admin
+Tên đăng nhập
+Mật khẩu
+Đăng nhập
+Đăng ký admin
+
+Trong đó, ở mục Tên đăng nhập sẽ để ở dưới dạng text. Mật khẩu phải để dưới dạng textPassword (như cách bạn làm với Đăng nhập). Đăng nhập là nút Button, Đăng ký admin là nút Button sẽ về trang RegisterAdminActivity. Ở file RegisterAdminActivity, bạn để tạm giao diện chỉ để hiện mỗi dòng chữ “Đăng ký admin”, để tạm vậy. Ngoài ra, giao diện để như cách bạn làm ở mục Đăng nhập. Nút Đăng nhập chưa cần có chức năng gì vội. 
