@@ -95,6 +95,14 @@ public class RegisterClientActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        // Back button - về LoginClientActivity
+        binding.backButton.setOnClickListener(v -> {
+            Intent intent = new Intent(RegisterClientActivity.this, LoginClientActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        });
+
         // DatePicker cho ngày sinh
         binding.dateOfBirthEditText.setOnClickListener(v -> showDatePicker());
 

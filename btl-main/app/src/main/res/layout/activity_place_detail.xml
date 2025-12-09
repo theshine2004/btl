@@ -40,40 +40,14 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/back" />
 
-                <!-- ✅ Nút yêu thích với overlay -->
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/favContainer"
+                <ImageView
+                    android:id="@+id/favBtn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="24dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/backBtn">
-
-                    <!-- Icon nền - luôn hiển thị -->
-                    <ImageView
-                        android:id="@+id/favBtn"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:srcCompat="@drawable/fav_icon" />
-
-                    <!-- Icon trái tim đỏ - phóng to và căn giữa chính xác -->
-                    <ImageView
-                        android:id="@+id/favBtnFilled"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:scaleType="fitCenter"
-                        android:visibility="gone"
-                        app:layout_constraintBottom_toBottomOf="@id/favBtn"
-                        app:layout_constraintEnd_toEndOf="@id/favBtn"
-                        app:layout_constraintStart_toStartOf="@id/favBtn"
-                        app:layout_constraintTop_toTopOf="@id/favBtn"
-                        app:tint="#FF0000"
-                        app:srcCompat="@drawable/fav_icon_filled" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                    app:layout_constraintTop_toTopOf="@+id/backBtn"
+                    app:srcCompat="@drawable/fav_icon" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/picList"
@@ -89,7 +63,7 @@
                     app:layout_constraintStart_toStartOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Title -->
+            <!-- ✅ Title - BỎ nút định vị xanh -->
             <TextView
                 android:id="@+id/titleTxt"
                 android:layout_width="match_parent"
@@ -102,7 +76,7 @@
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
-            <!-- Địa chỉ - Click để mở Maps -->
+            <!-- ✅ Địa chỉ - CLICK để mở Maps -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -131,7 +105,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Beach Name -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -156,7 +129,6 @@
                     android:textColor="@color/darkBlue" />
             </LinearLayout>
 
-            <!-- Rating -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -186,8 +158,6 @@
                     android:text="0" />
             </LinearLayout>
 
-            <!-- Facilities (Bed, Guide, Wifi, Type) -->
-            <!-- Facilities (Bed, Guide, Wifi, Type) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -195,7 +165,7 @@
                 android:layout_marginTop="16dp"
                 android:orientation="horizontal">
 
-                <!-- Bed -->
+                <!-- BED BOX -->
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -206,8 +176,8 @@
 
                     <ImageView
                         android:id="@+id/imageView101"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
@@ -218,17 +188,17 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="0 bed"
+                        android:gravity="center"
+                        android:text="3 phòng ngủ"
                         android:textSize="10sp"
                         android:maxLines="2"
                         android:ellipsize="end"
-                        android:gravity="center"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/imageView101" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <!-- Guide -->
+                <!-- GUIDE BOX -->
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -239,8 +209,8 @@
 
                     <ImageView
                         android:id="@+id/imageView102"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
@@ -251,17 +221,17 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="guide"
+                        android:gravity="center"
+                        android:text="Có HDV"
                         android:textSize="10sp"
                         android:maxLines="2"
                         android:ellipsize="end"
-                        android:gravity="center"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/imageView102" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <!-- Wifi -->
+                <!-- WIFI BOX -->
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -272,8 +242,8 @@
 
                     <ImageView
                         android:id="@+id/imageView10"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
@@ -284,17 +254,17 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="wifi"
+                        android:gravity="center"
+                        android:text="Có Wifi"
                         android:textSize="10sp"
                         android:maxLines="2"
                         android:ellipsize="end"
-                        android:gravity="center"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/imageView10" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <!-- Type -->
+                <!-- TYPE BOX -->
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -305,8 +275,8 @@
 
                     <ImageView
                         android:id="@+id/imageView103"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
@@ -317,18 +287,18 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Type"
+                        android:gravity="center"
+                        android:text="Khách sạn"
                         android:textSize="10sp"
                         android:maxLines="2"
                         android:ellipsize="end"
-                        android:gravity="center"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/imageView103" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
             </LinearLayout>
 
-            <!-- Thông tin phòng -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -348,7 +318,6 @@
                 android:text="0/0 Phòng còn trống"
                 android:textColor="@color/darkBlue" />
 
-            <!-- Mô tả -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -368,7 +337,6 @@
                 android:text="Description"
                 android:textColor="@color/darkBlue" />
 
-            <!-- Nút đặt phòng -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="75dp"

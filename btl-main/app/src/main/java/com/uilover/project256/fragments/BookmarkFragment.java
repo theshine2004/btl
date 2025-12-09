@@ -27,16 +27,20 @@ import static android.content.Context.MODE_PRIVATE;
 
 public class BookmarkFragment extends Fragment {
     private static final String TAG = "BookmarkFragment";
-    private static final String FIREBASE_DATABASE_URL = "https://travel-app-d6e40-default-rtdb.firebaseio.com";
+    // ✅ Đổi sang database project256-57ce0 (nơi lưu customers và favorites)
+    private static final String FIREBASE_CUSTOMER_URL = "https://project256-57ce0-default-rtdb.asia-southeast1.firebasedatabase.app";
+    // Database travel-app chỉ dùng để load place details
+    private static final String FIREBASE_PLACES_URL = "https://travel-app-d6e40-default-rtdb.firebaseio.com";
 
     private FragmentBookmarkBinding binding;
-    private FirebaseDatabase database;
+    private FirebaseDatabase customerDatabase;
+    private FirebaseDatabase placesDatabase;
     private String currentUserId;
     private PlaceAdapter adapter;
     private ArrayList<PlaceModel> favoritesList;
     private int loadedCount = 0;
     private int totalFavorites = 0;
-    private boolean isLoading = false; // ✅ Prevent duplicate loads
+    private boolean isLoading = false;
 
     @Nullable
     @Override
@@ -49,12 +53,18 @@ public class BookmarkFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        database = FirebaseDatabase.getInstance(FIREBASE_DATABASE_URL);
+        // ✅ Khởi tạo 2 database instances
+        customerDatabase = FirebaseDatabase.getInstance(FIREBASE_CUSTOMER_URL);
+        placesDatabase = FirebaseDatabase.getInstance(FIREBASE_PLACES_URL);
 
         SharedPreferences prefs = requireActivity().getSharedPreferences("UserSession", MODE_PRIVATE);
         currentUserId = prefs.getString("userId", null);
 
+        Log.d(TAG, "============================================");
         Log.d(TAG, "Current User ID: " + currentUserId);
+        Log.d(TAG, "Customer Database: " + FIREBASE_CUSTOMER_URL);
+        Log.d(TAG, "Places Database: " + FIREBASE_PLACES_URL);
+        Log.d(TAG, "============================================");
 
         favoritesList = new ArrayList<>();
         setupRecyclerView();
@@ -65,7 +75,6 @@ public class BookmarkFragment extends Fragment {
     public void onResume() {
         super.onResume();
         Log.d(TAG, "onResume - Reloading favorites");
-        // ✅ Chỉ reload nếu không đang load
         if (!isLoading) {
             loadFavorites();
         }
@@ -96,107 +105,124 @@ public class BookmarkFragment extends Fragment {
         binding.emptyView.setVisibility(View.GONE);
         binding.recyclerViewBookmark.setVisibility(View.GONE);
 
-        // ✅ Clear list trước khi load
         favoritesList.clear();
-        adapter.notifyDataSetChanged();
         loadedCount = 0;
-        totalFavorites = 0;
+        adapter.notifyDataSetChanged();
 
-        DatabaseReference favRef = database.getReference("customers")
+        // ✅ Load favorites từ customerDatabase
+        DatabaseReference favoritesRef = customerDatabase.getReference("customers")
                 .child(currentUserId)
                 .child("favorites");
 
-        favRef.addListenerForSingleValueEvent(new ValueEventListener() {
+        Log.d(TAG, "🔍 Loading favorites from: customers/" + currentUserId + "/favorites");
+        Log.d(TAG, "Database: " + FIREBASE_CUSTOMER_URL);
+
+        favoritesRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+                Log.d(TAG, "✅ Favorites snapshot received");
+                Log.d(TAG, "Exists: " + snapshot.exists());
+                Log.d(TAG, "Children count: " + snapshot.getChildrenCount());
+
                 if (!snapshot.exists() || snapshot.getChildrenCount() == 0) {
                     isLoading = false;
-                    showEmptyState("Chưa có địa điểm yêu thích nào\n\nHãy thêm địa điểm yêu thích\nbằng cách nhấn vào icon ❤️");
+                    binding.progressBar.setVisibility(View.GONE);
+                    showEmptyState("Chưa có địa điểm yêu thích nào");
                     Log.d(TAG, "No favorites found");
                     return;
                 }
 
                 totalFavorites = (int) snapshot.getChildrenCount();
-                Log.d(TAG, "Found " + totalFavorites + " favorites");
+                Log.d(TAG, "Total favorites: " + totalFavorites);
 
-                for (DataSnapshot favSnapshot : snapshot.getChildren()) {
-                    String placeId = favSnapshot.getKey();
-                    Log.d(TAG, "Loading place: " + placeId);
-                    loadPlaceDetails(placeId);
+                for (DataSnapshot favoriteSnapshot : snapshot.getChildren()) {
+                    String placeId = favoriteSnapshot.getKey();
+                    Boolean isFavorite = favoriteSnapshot.getValue(Boolean.class);
+
+                    Log.d(TAG, "Found favorite: " + placeId + " = " + isFavorite);
+
+                    if (isFavorite != null && isFavorite) {
+                        loadPlaceDetails(placeId);
+                    } else {
+                        totalFavorites--;
+                    }
+                }
+
+                if (totalFavorites == 0) {
+                    isLoading = false;
+                    binding.progressBar.setVisibility(View.GONE);
+                    showEmptyState("Chưa có địa điểm yêu thích nào");
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 isLoading = false;
-                showEmptyState("Lỗi tải dữ liệu:\n" + error.getMessage());
-                Log.e(TAG, "Error loading favorites: " + error.getMessage());
+                binding.progressBar.setVisibility(View.GONE);
+                Log.e(TAG, "❌ Error loading favorites: " + error.getMessage());
+                showEmptyState("Lỗi: " + error.getMessage());
             }
         });
     }
 
     private void loadPlaceDetails(String placeId) {
-        DatabaseReference placeRef = database.getReference("places").child(placeId);
+        // ✅ Load place details từ placesDatabase
+        DatabaseReference placeRef = placesDatabase.getReference("places").child(placeId);
+
+        Log.d(TAG, "📍 Loading place details for: " + placeId);
+        Log.d(TAG, "From database: " + FIREBASE_PLACES_URL);
 
         placeRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                loadedCount++;
-
                 if (snapshot.exists()) {
                     PlaceModel place = snapshot.getValue(PlaceModel.class);
                     if (place != null) {
-                        // ✅ Kiểm tra xem place đã tồn tại trong list chưa (tránh duplicate)
-                        boolean exists = false;
-                        for (PlaceModel existingPlace : favoritesList) {
-                            if (existingPlace.getId() != null && existingPlace.getId().equals(place.getId())) {
-                                exists = true;
-                                break;
-                            }
-                        }
+                        Log.d(TAG, "✅ Place loaded: " + place.getName());
+                        favoritesList.add(place);
+                        loadedCount++;
 
-                        if (!exists) {
-                            favoritesList.add(place);
-                            adapter.notifyDataSetChanged();
-                            Log.d(TAG, "Loaded place: " + place.getName() + " (" + loadedCount + "/" + totalFavorites + ")");
-                        } else {
-                            Log.d(TAG, "Place already exists in list: " + place.getName());
+                        adapter.notifyDataSetChanged();
+                        binding.recyclerViewBookmark.setVisibility(View.VISIBLE);
+
+                        if (loadedCount >= totalFavorites) {
+                            isLoading = false;
+                            binding.progressBar.setVisibility(View.GONE);
+                            Log.d(TAG, "✅ All favorites loaded: " + loadedCount + "/" + totalFavorites);
+                        }
+                    }
+                } else {
+                    Log.d(TAG, "⚠️ Place not found: " + placeId);
+                    loadedCount++;
+                    if (loadedCount >= totalFavorites) {
+                        isLoading = false;
+                        binding.progressBar.setVisibility(View.GONE);
+                        if (favoritesList.isEmpty()) {
+                            showEmptyState("Không tìm thấy thông tin địa điểm");
                         }
                     }
                 }
-
-                checkLoadComplete();
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
+                Log.e(TAG, "❌ Error loading place: " + error.getMessage());
                 loadedCount++;
-                Log.e(TAG, "Error loading place " + placeId + ": " + error.getMessage());
-                checkLoadComplete();
+                if (loadedCount >= totalFavorites) {
+                    isLoading = false;
+                    binding.progressBar.setVisibility(View.GONE);
+                    if (favoritesList.isEmpty()) {
+                        showEmptyState("Lỗi tải dữ liệu");
+                    }
+                }
             }
         });
     }
 
-    private void checkLoadComplete() {
-        if (loadedCount >= totalFavorites) {
-            isLoading = false;
-            binding.progressBar.setVisibility(View.GONE);
-
-            if (favoritesList.isEmpty()) {
-                showEmptyState("Không tìm thấy thông tin\ncác địa điểm yêu thích");
-            } else {
-                binding.recyclerViewBookmark.setVisibility(View.VISIBLE);
-                binding.emptyView.setVisibility(View.GONE);
-                Log.d(TAG, "Successfully loaded " + favoritesList.size() + " places");
-            }
-        }
-    }
-
     private void showEmptyState(String message) {
-        binding.progressBar.setVisibility(View.GONE);
-        binding.recyclerViewBookmark.setVisibility(View.GONE);
         binding.emptyView.setVisibility(View.VISIBLE);
         binding.emptyView.setText(message);
+        binding.recyclerViewBookmark.setVisibility(View.GONE);
     }
 
     @Override

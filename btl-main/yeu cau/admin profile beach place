@@ -1,0 +1,73 @@
+Khi Admin nhấn vào Profile, màn hình sẽ hiển thị như sau (các giao diện vẫn để như cách mà ở mục Profile của Customer như trên ảnh tôi gửi, thông tin Admin, khách hang, beach và place để màu xám, xóa tài khoản để màu đỏ, đăng xuất để màu xanh dương) :
+
+Ảnh
+Họ và tên
+Thông tin admin
+Thông tin khách hàng
+Thông tin về bãi biển
+Thông tin về địa điểm
+Xóa tài khoản
+Đăng xuất
+
+Đầu tiên sẽ là ảnh để ở Avatar, họ và tên ở dưới Avatar, sau đó là các thông tin ở dưới.
+Các chức năng còn lại, mỗi chức năng là nút Button, khi nhấn vào Thông tin admin, admin sẽ xem thông tin chi tiết về thông tin cá nhân của admin (như cách xem thông tin cá nhân ở customer, nó sẽ bao gồm họ và tên, sđt, email và vai trò như cách bạn đã làm ở phần Đăng ký admin). 
+Nếu nhấn vào Thông tin khách hàng, admin sẽ nhìn thấy toàn bộ database mà member đã đăng nhập vào app đó. Nếu khách hàng chọn Xóa tài khoản, thông tin khách hàng đã đăng nhập được sẽ biến mất khỏi Database của Admin.  
+Khi nhấn Thông tin place, quản lý sẽ nhìn thấy toàn bộ những thông tin chi tiết về thông tin Place (bao gồm tất cả các hạng mục như Biệt thự, khách sạn, căn hộ, nhà khách, lều trại). Chú ý, các thông tin trên có thể thêm thông tin, sửa thông tin hoặc xóa thông tin nhưng chỉ có Admin mới truy cập được vào. 
+Khi đó, toàn bộ các thông tin về Place khi có chức năng them, sửa hay xóa thì bạn chú ý bạn cũng phải làm sao liên kết được với database của Firebase (nghĩa là khi admin thêm sửa hay xóa thì trong Firebase cũng sẽ cập nhật theo). 
+Các thông tin về beach (thông tin về bãi biển) sẽ như sau:
+Thông tin về bãi biển
+Tên
+Địa chỉ bãi biển
+Thành phố
+Trong đó: 
+Thông tin về bãi biển là tiêu đề,
+Tên, địa chỉ bãi biển, thành phố đều ở dưới dạng text. 
+Trong firebase:
+-	Tên có định dạng: name: <tên beach, tên bãi biển>
+-	Địa chỉ bãi biển: addressBeach: <địa chỉ bãi biển>
+-	Thành phố: addressCity: <thành phố>
+Ngoài ra beach sẽ có một id sau khi được lưu vào trong firebase khi tạo.
+Các thông tin về place (thông tin về địa điểm) sẽ như sau:
+Thông tin về place
+Images
+Loại place
+Tên place
+Địa chỉ
+Đánh giá
+Mô tả
+Số lượng giường
+Tổng số phòng
+Số lượng phòng còn lại
+Wifi
+Guide
+Trong đó, thông tin về place sẽ là tiêu đề,
+ Images sẽ là ảnh. Admin có thể thay đổi ảnh nếu có bằng cách nhấn vào nút cái bút chì (nút để chỉnh sửa ảnh) , sau đó giao diện sẽ chuyển sang mục bộ sưu tập, khi đó admin sẽ chọn, ảnh sẽ thay đổi nhưng đối với Firebase sẽ tự động cập nhật theo id_image vì:
+- image là lưu vào thư mục images dự án, còn cái lưu vào DB là id_image.
+Loại place: Admin sẽ lựa chọn 5 loại place : Biệt thự, khách sạn, căn hộ, nhà khách, lều trại (code giống với cách bạn làm cho mục giới tính Nam hay Nữ). Trên firebase cũng sẽ cập nhật theo, ở mục “type”, như ở trong Firebase hiện tại.
+
+Trên app	Firebase
+Biệt thự	type: “villa”
+Khách sạn	type: “hotel”
+Căn hộ	type: “apartment”
+Nhà khách	type: ”guesthouse”
+Lều trại	type: “camp”
+
+Bạn hãy lưu ý tất cả các thông tin dưới đây bạn phải làm sao các tên khi chỉnh sửa, thêm hoặc xóa thì trong Firebase cũng phải cập nhật theo.
+Tên place: Để ở dưới dạng text. Trong Firebase, định dạng sẽ là: name: <tên place>
+Địa chỉ: Để ở dưới dạng text. . Trong Firebase, định dạng sẽ là: address: <địa chỉ>
+Đánh giá: Để ở dưới dạng decimal với 1 chữ số thập phân. Trong Firebase, định dạng sẽ là: rating: <đánh giá>
+Mô tả: Để ở dưới dạng text. Trong Firebase, định dạng sẽ là: description: <mô tả>
+Số lượng giường: để ở dưới dạng int. Trong Firebase, định dạng sẽ là: bed: <số lượng giường>
+Tổng số phòng: để ở dưới dạng int. Trong Firebase, định dạng sẽ là: totalRooms: <tổng số phòng>
+Số lượng phòng còn lại: để ở dưới dạng int. Trong Firebase, định dạng sẽ là: availableRooms: <số lượng phòng còn lại>
+Wifi: chọn có hay không (như cách làm trong giao diện giới tính). Hai nút ở đây là “Có Wifi” và “Không Wifi”. Trong Firebase, định dạng sẽ là: 
+Nếu có wifi: 
+wifi: true
+Nếu ko có wifi: 
+wifi: false
+Guide: chọn có hay không (như cách làm trong giao diện giới tính). Hai nút ở đây là “Có HDV” và “Không HDV”. Trong Firebase, định dạng sẽ là:
+Nếu có guide: 
+guide: true
+Nếu ko có guide:
+ guide: false
+Phần Xóa tài khoản và Đăng xuất, giao diện và chức năng giống hệt như phần Customers, không có gì thay đổi (kể cả các thông số).

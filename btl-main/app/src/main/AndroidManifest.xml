@@ -2,7 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
     <application
         android:allowBackup="true"
@@ -12,62 +16,119 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Project256">
-        
-        <activity
-            android:name=".activities.DetailActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".activities.PlaceDetailActivity"
-            android:exported="false" />
-        
-        
-        <activity
-            android:name=".activities.CustomerInfoActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".activities.ChangeUsernameActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".activities.ChangePasswordActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".activities.LoginClientActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".activities.LoginAdminActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".activities.RegisterAdminActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".activities.RegisterClientActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".activities.LoginWithGoogleActivity"
-            android:exported="false" />
-        
+        android:theme="@style/Theme.Project256"
+        tools:targetApi="31">
+
+        <!-- ✅ Main Entry Point -->
         <activity
             android:name=".activities.IntroActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        
+
+        <!-- ============================================ -->
+        <!-- CUSTOMER ACTIVITIES -->
+        <!-- ============================================ -->
+
+        <!-- Customer Login & Register -->
+        <activity
+            android:name=".activities.LoginClientActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.RegisterClientActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.LoginWithGoogleActivity"
+            android:exported="false" />
+
+        <!-- Customer Main Activity -->
         <activity
             android:name=".activities.MainActivity"
             android:exported="false" />
+
+        <!-- Customer Place Detail -->
+        <activity
+            android:name=".activities.PlaceDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.DetailActivity"
+            android:exported="false" />
+
+        <!-- Customer Profile & Settings -->
+        <activity
+            android:name=".activities.CustomerInfoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.ChangeUsernameActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.ChangePasswordActivity"
+            android:exported="false" />
+
+        <!-- ============================================ -->
+        <!-- ADMIN ACTIVITIES -->
+        <!-- ============================================ -->
+
+        <!-- Admin Login & Register -->
+        <activity
+            android:name=".activities.LoginAdminActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.RegisterAdminActivity"
+            android:exported="false" />
+
+        <!-- Admin Main Activity -->
+        <activity
+            android:name=".activities.AdminMainActivity"
+            android:exported="false" />
+
+        <!-- Admin Place Detail -->
+        <activity
+            android:name=".activities.AdminPlaceDetailActivity"
+            android:exported="false" />
+
+        <!-- ✅ NEW: Admin Profile Management -->
+        <activity
+            android:name=".activities.AdminInfoActivity"
+            android:exported="false"
+            android:label="Thông tin Admin" />
+
+        <activity
+            android:name=".activities.CustomerManagementActivity"
+            android:exported="false"
+            android:label="Quản lý khách hàng" />
+
+        <!-- ✅ NEW: Beach Management -->
+        <activity
+            android:name=".activities.BeachManagementActivity"
+            android:exported="false"
+            android:label="Quản lý bãi biển" />
+
+        <activity
+            android:name=".activities.EditBeachActivity"
+            android:exported="false"
+            android:label="Thêm/Sửa bãi biển" />
+
+        <!-- ✅ NEW: Place Management -->
+        <activity
+            android:name=".activities.PlaceManagementActivity"
+            android:exported="false"
+            android:label="Quản lý địa điểm" />
+
+        <activity
+            android:name=".activities.EditPlaceActivity"
+            android:exported="false"
+            android:label="Thêm/Sửa địa điểm" />
+
     </application>
 
 </manifest>

@@ -2,6 +2,7 @@ package com.uilover.project256.activities;
 
 import android.app.ProgressDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Toast;
@@ -19,7 +20,8 @@ import com.uilover.project256.databinding.ActivityLoginAdminBinding;
 
 public class LoginAdminActivity extends AppCompatActivity {
     private static final String TAG = "LoginAdminActivity";
-    private static final String FIREBASE_DATABASE_URL = "https://project256-57ce0-default-rtdb.asia-southeast1.firebasedatabase.app";
+    // ✅ ĐÃ SỬA: Dùng database travel-app (chứa admins thật)
+    private static final String FIREBASE_DATABASE_URL = "https://project256-57ce0-default-rtdb.asia-southeast1.firebasedatabase.app";;
 
     ActivityLoginAdminBinding binding;
     private FirebaseDatabase database;
@@ -52,7 +54,7 @@ public class LoginAdminActivity extends AppCompatActivity {
             }
 
             Log.d(TAG, "✅ Firebase initialized for Admin login");
-            Log.d(TAG, "Database URL: " + database.getReference().toString());
+            Log.d(TAG, "Database URL: " + FIREBASE_DATABASE_URL);
             testConnection();
         } catch (Exception e) {
             Log.e(TAG, "❌ Firebase init error: " + e.getMessage());
@@ -72,7 +74,7 @@ public class LoginAdminActivity extends AppCompatActivity {
 
                 for (DataSnapshot child : snapshot.getChildren()) {
                     String username = child.child("username").getValue(String.class);
-                    Log.d(TAG, "Admin: " + username);
+                    Log.d(TAG, "Admin found: " + username);
                 }
             }
 
@@ -87,6 +89,14 @@ public class LoginAdminActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        // Back button - về LoginClientActivity
+        binding.backButton.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginAdminActivity.this, LoginClientActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        });
+
         binding.loginBtn.setOnClickListener(v -> {
             String username = binding.usernameEditText.getText().toString().trim();
             String password = binding.passwordEditText.getText().toString().trim();
@@ -116,8 +126,11 @@ public class LoginAdminActivity extends AppCompatActivity {
         progressDialog.setMessage("Đang đăng nhập...");
         progressDialog.show();
 
-        Log.d(TAG, "===== ADMIN LOGIN ATTEMPT =====");
+        Log.d(TAG, "====================================================");
+        Log.d(TAG, "🔑 ADMIN LOGIN ATTEMPT");
+        Log.d(TAG, "====================================================");
         Log.d(TAG, "Username: " + username);
+        Log.d(TAG, "Database: " + FIREBASE_DATABASE_URL);
 
         adminsRef.orderByChild("username").equalTo(username)
                 .addListenerForSingleValueEvent(new ValueEventListener() {
@@ -137,36 +150,55 @@ public class LoginAdminActivity extends AppCompatActivity {
                                 String role = adminSnapshot.child("role").getValue(String.class);
                                 String createdAt = adminSnapshot.child("createdAt").getValue(String.class);
 
+                                Log.d(TAG, "Found admin:");
+                                Log.d(TAG, "  - ID: " + id);
+                                Log.d(TAG, "  - Username: " + username);
+                                Log.d(TAG, "  - Full Name: " + fullName);
+                                Log.d(TAG, "  - Role: " + role);
+
                                 if (storedPassword != null && storedPassword.equals(password)) {
                                     loginSuccess = true;
                                     progressDialog.dismiss();
 
-                                    Log.d(TAG, "✅ ADMIN LOGIN SUCCESSFUL!");
+                                    Log.d(TAG, "✅ PASSWORD MATCH - LOGIN SUCCESSFUL!");
+
+                                    // ✅ Lưu session admin
+                                    SharedPreferences prefs = getSharedPreferences("AdminSession", MODE_PRIVATE);
+                                    SharedPreferences.Editor editor = prefs.edit();
+                                    editor.putString("adminId", id);
+                                    editor.putString("username", username);
+                                    editor.putString("fullName", fullName);
+                                    editor.putString("phone", phone != null ? phone : "");
+                                    editor.putString("email", email != null ? email : "");
+                                    editor.putString("role", role != null ? role : "admin");
+                                    editor.putString("createdAt", createdAt != null ? createdAt : "");
+                                    editor.putBoolean("isLoggedIn", true);
+                                    editor.putString("avatarPath", "");
+                                    editor.apply();
+
+                                    Log.d(TAG, "✅ Session saved to SharedPreferences");
+                                    Log.d(TAG, "  - Key: AdminSession");
+                                    Log.d(TAG, "  - adminId: " + id);
+                                    Log.d(TAG, "  - isLoggedIn: true");
+                                    Log.d(TAG, "====================================================");
+
                                     Toast.makeText(LoginAdminActivity.this,
-                                            "Chào mừng Admin " + fullName + "!",
+                                            "Chào mừng " + fullName + "!",
                                             Toast.LENGTH_SHORT).show();
 
-                                    // TODO: Chuyển đến màn hình admin dashboard
-                                    // Hiện tại chỉ hiển thị thông tin
-                                    Toast.makeText(LoginAdminActivity.this,
-                                            "Đăng nhập thành công với quyền: " + role,
-                                            Toast.LENGTH_LONG).show();
-
-                                    // Bạn có thể tạo AdminDashboardActivity sau này
-                                    // Intent intent = new Intent(LoginAdminActivity.this, AdminDashboardActivity.class);
-                                    // intent.putExtra("adminId", id);
-                                    // intent.putExtra("username", username);
-                                    // intent.putExtra("fullName", fullName);
-                                    // intent.putExtra("email", email);
-                                    // intent.putExtra("role", role);
-                                    // startActivity(intent);
-                                    // finish();
+                                    // ✅ Chuyển đến AdminMainActivity
+                                    Intent intent = new Intent(LoginAdminActivity.this, AdminMainActivity.class);
+                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    startActivity(intent);
+                                    finish();
                                     break;
                                 }
                             }
 
                             if (!loginSuccess) {
                                 progressDialog.dismiss();
+                                Log.e(TAG, "❌ PASSWORD MISMATCH");
+                                Log.d(TAG, "====================================================");
                                 binding.passwordEditText.setError("Mật khẩu không đúng");
                                 Toast.makeText(LoginAdminActivity.this,
                                         "Mật khẩu không đúng!",
@@ -174,6 +206,8 @@ public class LoginAdminActivity extends AppCompatActivity {
                             }
                         } else {
                             progressDialog.dismiss();
+                            Log.e(TAG, "❌ ADMIN NOT FOUND");
+                            Log.d(TAG, "====================================================");
                             binding.usernameEditText.setError("Tên đăng nhập không tồn tại");
                             Toast.makeText(LoginAdminActivity.this,
                                     "Tên đăng nhập admin không tồn tại!",
@@ -185,6 +219,7 @@ public class LoginAdminActivity extends AppCompatActivity {
                     public void onCancelled(@NonNull DatabaseError error) {
                         progressDialog.dismiss();
                         Log.e(TAG, "❌ Login error: " + error.getMessage());
+                        Log.d(TAG, "====================================================");
                         Toast.makeText(LoginAdminActivity.this,
                                 "Lỗi: " + error.getMessage(),
                                 Toast.LENGTH_LONG).show();

@@ -94,6 +94,14 @@ public class RegisterAdminActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        // Back button - về LoginAdminActivity
+        binding.backButton.setOnClickListener(v -> {
+            Intent intent = new Intent(RegisterAdminActivity.this, LoginAdminActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        });
+
         binding.registerBtn.setOnClickListener(v -> validateAndRegister());
     }
 
